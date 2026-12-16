@@ -1,6 +1,8 @@
 # SkillSwap App ⇄ — deployable version
 
-This repository holds the **SkillSwap app** ready to run online on Render.
+This repository holds the **SkillSwap app** running online on Render.
+
+- 🚀 **Live app: https://skillswap-app-yhco.onrender.com** (free plan: first visit after idling takes ~1 minute)
 
 - 🌐 Project website: https://sanjeevi-sriram.github.io/skillswap/
 - 📘 Project code, guide PDF & website: https://github.com/Sanjeevi-Sriram/skillswap
