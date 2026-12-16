@@ -9,8 +9,8 @@ const mongoose = require('mongoose');
 
 const startMemoryDB = async () => {
   const { MongoMemoryServer } = require('mongodb-memory-server');
-  // Small cache so it fits in a free 512 MB server.
-  const mem = await MongoMemoryServer.create({ instance: { args: ['--wiredTigerCacheSizeGB', '0.1'] } });
+  // Smallest allowed cache (0.25 GB) so it fits in a free 512 MB server.
+  const mem = await MongoMemoryServer.create({ instance: { args: ['--wiredTigerCacheSizeGB', '0.25'] } });
   console.log('Demo mode: using a temporary in-memory MongoDB (data resets on restart)');
   return mem.getUri('skillswap');
 };

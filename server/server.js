@@ -3,7 +3,15 @@
 require('dotenv').config({ quiet: true });
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const express = require('express');
+
+// Safety net: without a JWT secret nobody could log in. If none is configured,
+// create a random one for this run (users just log in again after a restart).
+if (!process.env.JWT_SECRET) {
+  process.env.JWT_SECRET = crypto.randomBytes(48).toString('hex');
+  console.warn('JWT_SECRET not set - using a random secret for this run');
+}
 const cors = require('cors');
 const connectDB = require('./config/db');
 const { notFound, errorHandler } = require('./middleware/error');
