@@ -1,23 +1,25 @@
-# SkillSwap ⇄ — Trade skills, not money
+# SkillSwap App ⇄ — deployable version
 
-A MERN stack (MongoDB, Express, React, Node.js) web app where users list skills they can **teach** and skills they want to **learn**. The app finds **perfect matches** (both people benefit), lets them send swap requests, accept / decline, mark swaps completed and rate each other.
+This repository holds the **SkillSwap app** ready to run online on Render.
 
-## Run it
+- 🌐 Project website: https://sanjeevi-sriram.github.io/skillswap/
+- 📘 Project code, guide PDF & website: https://github.com/Sanjeevi-Sriram/skillswap
+
+SkillSwap is a MERN app (MongoDB, Express, React, Node.js) where people trade skills instead of money:
+list what you can teach and what you want to learn, get two-way matches, send swap requests and rate each other.
+
+## Demo mode (used online)
+With `USE_MEMORY_DB=true` (or no `MONGO_URI`), the server starts a temporary in-memory MongoDB
+and fills it with 6 demo users on every start. Data resets when the server restarts.
+Log in with `arjun@demo.com` / `password123` (also kavya, rahul, sneha, imran, divya @demo.com).
+
+## Deploy on Render
+`render.yaml` describes the service. Build: `npm run install-all && npm run build && npm run download-db --prefix server`, start: `npm start`.
+
+## Run locally
 ```bash
-# 1. MongoDB must be running locally (Windows service "MongoDB") on 127.0.0.1:27017
-# 2. Install everything
 npm run install-all
-# 3. (optional) load demo users  — password for all: password123
-npm run seed
-# 4. Start API (5000) + React (5173) together
-npm run dev
+npm run build
+npm start          # http://localhost:5000
 ```
-Open http://localhost:5173 and log in as `arjun@demo.com` / `password123`.
-
-## Structure
-```
-skillswap/
-├── server/   Express REST API + Mongoose models (port 5000)
-└── client/   React + Vite frontend (port 5173, proxies /api → 5000)
-```
-See `SkillSwap_Project_Guide.pdf` for the full explanation.
+Set `MONGO_URI` in `server/.env` to use a real MongoDB instead of demo mode.
